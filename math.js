@@ -37,4 +37,23 @@ export function makeRound(pool){const c=CASES[pick(pool)]();let i=0;const need=p
  const extra=shuffle(c.traps.filter(t=>!need.includes(t))).slice(0,2);return{...c,need,extra,eq:need.join(' ')}}
 export function check(seq,r){if([...seq].sort().join('|')!==[...r.need].sort().join('|'))return false;const e=seq.join(' ');if((e.match(/=/g)||[]).length!==1)return false;try{return Math.abs(rootOf(e)-r.root)<1e-6}catch(_){return false}}
 export function decoys(root){const s=root>=100&&root%20===0?20:1;const o=new Set();while(o.size<2){const v=root+s*R(-6,6);if(v>0&&v!==root)o.add(v)}return shuffle([root,...o])}
-export{shuffle,pick,R,CASES,rootOf};
+/* арифметика для меню тем (общий генератор игр) */
+/* MG: shared procedural problem generator (inline into each game).
+   MG.make(topic, level) -> {q:'7 + 5', a:12, choices:[...4 numbers incl a]}
+   topics: 'add','sub','mul','div','mix'; level: 0 easy, 1 medium, 2 hard */
+const MG=(function(){
+  function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  var LIM={add:[10,50,500],sub:[10,50,500],mulT:[5,10,12]};
+  function add(l){var m=LIM.add[l],x=R(1,m),y=R(1,m);return{q:x+' + '+y,a:x+y};}
+  function sub(l){var m=LIM.sub[l]*2,x=R(2,m),y=R(1,x-1);return{q:x+' − '+y,a:x-y};}
+  function mul(l){var t=LIM.mulT[l],x=R(2,t),y=l==2?R(3,25):R(2,t);return{q:x+' × '+y,a:x*y};}
+  function div(l){var t=LIM.mulT[l],y=R(2,t),a=l==2?R(3,25):R(2,t);return{q:(a*y)+' ÷ '+y,a:a};}
+  var F={add:add,sub:sub,mul:mul,div:div};
+  function choices(a,n){n=n||4;var s={},out=[a];s[a]=1;var spread=Math.max(3,Math.round(Math.abs(a)*0.2));
+    var g=0;while(out.length<n&&g++<200){var d=R(-spread,spread);var c=a+d;if(Math.random()<0.25)c=a+(Math.random()<.5?10:-10);
+      if(c<0||s[c])continue;s[c]=1;out.push(c);}
+    for(var i=out.length-1;i>0;i--){var j=R(0,i),t=out[i];out[i]=out[j];out[j]=t;}return out;}
+  function make(topic,level){var t=topic=='mix'?['add','sub','mul','div'][R(0,3)]:topic;var p=F[t](level|0);p.topic=t;p.choices=choices(p.a);return p;}
+  return{make:make,choices:choices,R:R};
+})();
+export{shuffle,pick,R,CASES,rootOf,MG};

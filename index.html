@@ -25,7 +25,18 @@ canvas{position:fixed;inset:0;display:block}
 #box kbd{background:#2a3244;border-radius:3px;padding:1px 7px;font:800 14px ui-monospace,Menlo,monospace}
 #go{margin-top:12px;font:900 19px system-ui,sans-serif;background:#ffb02e;color:#14100a;border:0;border-radius:5px;padding:13px 28px;cursor:pointer}
 #load{height:6px;background:#fff2;border-radius:3px;overflow:hidden;margin-top:12px}#load i{display:block;height:100%;width:0;background:#ffb02e}
+/* v2: меню, пауза, комбо, крупный текст */
+#task{font-size:21px;width:min(520px,46vw)}#task small{font-size:16px}#goal{font-size:22px}.s{font-size:26px;height:60px}.s.big{font-size:34px;min-width:200px;padding:0 22px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid #7df0ff;background:#0008}.dot.on{background:#7dffb0;border-color:#7dffb0;box-shadow:0 0 10px #7dffb0}
+#score{position:absolute;right:16px;top:44px;font-weight:900;font-size:20px;color:#ffb02e;text-shadow:0 2px 6px #000}
+#combo{position:absolute;right:16px;top:74px;font-weight:900;font-size:20px;color:#fff;text-shadow:0 0 10px #ff6a00,0 2px 6px #000}#combo.pop{animation:cp .4s}@keyframes cp{40%{transform:scale(1.5)}}
+#ctrl{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;z-index:6}#ctrl button{pointer-events:auto;font:800 16px system-ui,sans-serif;background:#0a0f18dd;color:#fff;border:2px solid #fff4;border-radius:8px;padding:10px 14px;cursor:pointer}
+#round{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}.chip{font:800 17px system-ui,sans-serif;background:#1c2330;color:#eef3ff;border:2px solid #fff3;border-radius:999px;padding:9px 16px;cursor:pointer}.chip[aria-pressed="true"]{background:#ffb02e;color:#14100a;border-color:#ffb02e}
+#box h4{margin:12px 0 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9aa6bd}
+#menuB{margin:12px 0 0 10px;font:800 17px system-ui,sans-serif;background:#1c2330;color:#fff;border:2px solid #fff3;border-radius:5px;padding:12px 22px;cursor:pointer}
 </style></head><body>
-<div id="hud" hidden><div id="task"></div><div id="goal"></div><div id="round"></div><div id="hp"><i></i></div><div id="eqn">Беги через кристаллы по порядку · <b>Q</b> убрать последний</div><div id="eq"></div><div id="cross"></div><div id="hurt"></div><div id="toast"></div></div>
+<div id="hud" hidden><div id="task"></div><div id="goal"></div><div id="round"></div><div id="hp"><i></i></div><div id="eqn">Беги через кристаллы по порядку · <b>Q</b> убрать последний</div><div id="eq"></div><div id="cross"></div><div id="hurt"></div><div id="toast"></div><div id="score">Очки: 0</div><div id="combo"></div></div>
+<div id="ctrl"><button id="pauseB" type="button" title="Пауза (P / Esc)">⏸ Пауза</button><button id="mute" type="button" title="Звук (M)">🔇</button></div>
 <div id="ov"><div id="box"><h1>Заряд X</h1><p>Загрузка арены…</p><div id="load"><i></i></div></div></div>
-<script type="module" src="game.js"></script></body></html>
+<script type="module" src="game.js?v=2"></script></body></html>
